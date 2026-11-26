@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Defense Starter Range",
+  "mode": "defense",
+  "provider": "aws",
+  "nodes": [
+    {
+      "id": "lab-network",
+      "kind": "network",
+      "props": {"label": "Isolated Lab Network"},
+      "position": {"x": 120, "y": 100}
+    },
+    {
+      "id": "dc-1",
+      "kind": "domain_controller",
+      "props": {"label": "LAB-DC01", "domain": "lab.example", "forest": "lab.example"},
+      "position": {"x": 380, "y": 120}
+    },
+    {
+      "id": "workstation-1",
+      "kind": "workstation",
+      "props": {"label": "LAB-WS01"},
+      "position": {"x": 640, "y": 220}
+    }
+  ],
+  "edges": [
+    {"from": "dc-1", "to": "workstation-1", "kind": "domain_join"},
+    {"from": "lab-network", "to": "dc-1", "kind": "network_reachability"},
+    {"from": "lab-network", "to": "workstation-1", "kind": "network_reachability"}
+  ],
+  "metadata": {
+    "authorization_required": true,
+    "deployment_execution": false
+  }
+}

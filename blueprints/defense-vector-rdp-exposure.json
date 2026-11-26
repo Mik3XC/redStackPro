@@ -1,0 +1,17 @@
+{
+  "version":1,"name":"Vector Lab · Exposed RDP","mode":"defense","provider":"aws",
+  "nodes":[
+    {"id":"internet","kind":"internet_endpoint","props":{"label":"Modeled Internet","exposure":"internet","cidr":"198.51.100.0/24"},"position":{"x":40,"y":160}},
+    {"id":"edge-fw","kind":"firewall","props":{"label":"Edge Firewall","zone":"edge"},"position":{"x":250,"y":160}},
+    {"id":"legacy-rdp","kind":"member_server","props":{"label":"Legacy RDP Server","product":"Windows Server","service":"RDP","ports":[3389],"exposure":"internet","zone":"dmz","criticality":"high","notes":"Deliberately exposed tabletop condition; no live host is created."},"position":{"x":470,"y":160}},
+    {"id":"soc","kind":"siem","props":{"label":"SOC Telemetry","role":"detection-oracle"},"position":{"x":690,"y":70}},
+    {"id":"finding","kind":"triage_finding","props":{"label":"RDP bypasses managed gateway","validation_status":"needs_validation","mitre_techniques":["T1021.001","T1110.001"],"notes":"Review MFA, gateway enforcement, lockout, and session telemetry."},"position":{"x":690,"y":250}}
+  ],
+  "edges":[
+    {"from":"internet","to":"edge-fw","kind":"routes_to"},
+    {"from":"edge-fw","to":"legacy-rdp","kind":"network_reachability"},
+    {"from":"soc","to":"legacy-rdp","kind":"observes"},
+    {"from":"finding","to":"legacy-rdp","kind":"potential_path"}
+  ],
+  "metadata":{"purpose":"Synthetic RDP exposure and authentication-control review","intentionally_weak":true,"live_target":false}
+}

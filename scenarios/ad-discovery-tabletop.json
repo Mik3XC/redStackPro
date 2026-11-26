@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "ad-discovery-tabletop",
+  "name": "AD Discovery and Detection Tabletop",
+  "target_range": "defense-enterprise-ad",
+  "steps": [
+    {
+      "id": "discover-domain-accounts",
+      "stage": "recon",
+      "technique": "T1087.002",
+      "targets": ["root-dc"],
+      "action": {"runner": "tabletop", "test_id": "T1087.002-review"},
+      "requires": {"node_kinds": ["domain_controller"], "network_paths": [["corp-network", "root-dc"]]},
+      "telemetry": ["Directory Service Access", "Security account-enumeration events"],
+      "detection": "sigma/domain-account-discovery.yml",
+      "notes": "Review-only scenario contract; no directory query is generated."
+    },
+    {
+      "id": "review-service-account-exposure",
+      "stage": "exploitation",
+      "technique": "T1558.003",
+      "targets": ["child-dc"],
+      "action": {"runner": "tabletop", "test_id": "T1558.003-review"},
+      "requires": {"node_kinds": ["domain_controller"], "network_paths": [["corp-network", "child-dc"]]},
+      "telemetry": ["Kerberos service-ticket events", "Security 4769"],
+      "detection": "sigma/kerberos-service-ticket-review.yml",
+      "notes": "Validates telemetry and service-account ownership without requesting tickets."
+    }
+  ],
+  "metadata":{"execution":"disabled","purpose":"cross-layer compiler example"}
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0b0e13"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".35"/></filter>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#e8edf4}.muted{fill:#7f8997}.tiny{font-size:11px}.small{font-size:13px}.label{font-size:14px;font-weight:700}.title{font-size:18px;font-weight:800}.node{fill:#171c24;stroke:#3b4654;stroke-width:1.4;rx:8;filter:url(#shadow)}.node-red{stroke:#ff4d5e}.node-purple{stroke:#8c75ff}.edge{stroke:#657181;stroke-width:2;fill:none}.panel{fill:#11151b;stroke:#252c36}.control{fill:#171c24;stroke:#343e4a;rx:5}.accent{fill:#ff4d5e}.purple{fill:#9b82ff}.plane{font-size:12px;font-weight:800;letter-spacing:1.8px;fill:#8b96a4}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="64" fill="#0d1015" stroke="#252c36"/>
+  <rect x="18" y="13" width="38" height="38" fill="#130e12" stroke="#ff4d5e"/><text x="27" y="39" class="title accent">RS</text>
+  <text x="69" y="31" class="title">redStackPro</text><text x="69" y="48" class="tiny muted">VISUAL RANGE COMPILER</text>
+  <rect x="1115" y="17" width="88" height="30" class="control"/><text x="1133" y="37" class="small">Defense</text>
+  <rect x="1215" y="17" width="74" height="30" class="control"/><text x="1238" y="37" class="small">AWS</text>
+  <rect x="1302" y="17" width="70" height="30" fill="#10251c" stroke="#2b845d" rx="15"/><text x="1321" y="37" class="tiny" fill="#75d6a7">VALID</text>
+  <rect x="1386" y="14" width="194" height="36" fill="#ff4d5e" rx="5"/><text x="1425" y="38" class="label">COMPILE PREVIEW</text>
+
+  <rect y="64" width="258" height="836" class="panel"/><text x="20" y="100" class="plane">NODE LIBRARY</text>
+  <text x="20" y="129" class="small muted">Enterprise, event, recovery, and control</text>
+  <g transform="translate(18 154)">
+    <rect width="220" height="43" class="control"/><text x="14" y="26" class="label">▾ Edge, Network &amp; Sites</text>
+    <rect y="52" width="220" height="43" class="control"/><text x="14" y="78" class="label">▾ GREKO Event Federation</text>
+    <rect y="104" width="220" height="43" class="control"/><text x="14" y="130" class="label">▾ GREKO Identity &amp; Control</text>
+    <rect y="156" width="220" height="43" class="control"/><text x="14" y="182" class="label">▾ GREKO Recovery</text>
+    <rect y="225" width="220" height="36" fill="#231218" stroke="#ff4d5e" rx="5"/><text x="39" y="248" class="small accent">Connect nodes</text>
+    <text y="302" class="plane">EXAMPLES</text>
+    <rect y="316" width="220" height="44" class="control"/><text x="12" y="343" class="small">Casino GREKO federation</text>
+    <text y="410" class="plane">INFRASTRUCTURE CATALOG</text>
+    <rect y="425" width="220" height="44" class="control"/><text x="12" y="452" class="small">Microsoft Sentinel</text>
+  </g>
+
+  <rect x="258" y="64" width="1084" height="52" fill="#0e1116" stroke="#252c36"/><text x="280" y="96" class="label">Premise Works · Casino GREKO Federation</text>
+  <text x="674" y="96" class="small muted">27 nodes · 32 edges</text>
+  <g transform="translate(884 75)"><rect width="34" height="30" class="control"/><text x="11" y="21">←</text><rect x="40" width="34" height="30" class="control"/><text x="51" y="21">↑</text><rect x="80" width="34" height="30" class="control"/><text x="91" y="21">↓</text><rect x="120" width="34" height="30" class="control"/><text x="131" y="21">→</text><rect x="164" width="70" height="30" class="control"/><text x="180" y="20" class="tiny">Fit map</text><rect x="240" width="82" height="30" class="control"/><text x="252" y="20" class="tiny">Focus node</text></g>
+
+  <rect x="258" y="116" width="1084" height="784" fill="#0b0e13"/>
+  <g opacity=".12" stroke="#4b5564"><path d="M258 160H1342M258 204H1342M258 248H1342M258 292H1342M258 336H1342M258 380H1342M258 424H1342M258 468H1342M258 512H1342M258 556H1342M258 600H1342M258 644H1342M258 688H1342M258 732H1342M258 776H1342M258 820H1342"/><path d="M302 116V900M346 116V900M390 116V900M434 116V900M478 116V900M522 116V900M566 116V900M610 116V900M654 116V900M698 116V900M742 116V900M786 116V900M830 116V900M874 116V900M918 116V900M962 116V900M1006 116V900M1050 116V900M1094 116V900M1138 116V900M1182 116V900M1226 116V900M1270 116V900M1314 116V900"/></g>
+  <text x="284" y="151" class="plane">SERVICE PLANE</text><text x="284" y="319" class="plane">EVENT PLANE</text><text x="1010" y="151" class="plane">STORAGE</text><text x="1010" y="526" class="plane">RECOVERY</text><text x="284" y="647" class="plane">IDENTITY &amp; CONTROL</text>
+
+  <g class="edge"><path d="M438 215H480"/><path d="M644 215H686"/><path d="M438 382H470"/><path d="M634 382H666"/><path d="M830 382H862"/><path d="M1026 382H1058"/><path d="M1222 382H1252"/><path d="M1180 405L1114 465"/><path d="M1180 405L1280 465"/><path d="M1058 382L1118 247"/><path d="M1218 247H1252"/><path d="M424 710H466"/><path d="M630 710H672"/><path d="M836 710H878"/><path d="M960 752L1050 810"/><path d="M960 752L1050 710"/></g>
+
+  <g transform="translate(286 175)"><rect width="152" height="80" class="node"/><text x="14" y="28" class="label">Casino DNS</text><text x="14" y="51" class="tiny muted">dns · service</text></g>
+  <g transform="translate(480 175)"><rect width="164" height="80" class="node"/><text x="14" y="28" class="label">Casino Load Balancer</text><text x="14" y="51" class="tiny muted">HTTPS · 443</text></g>
+  <g transform="translate(686 175)"><rect width="176" height="80" class="node"/><text x="14" y="28" class="label">Casino Application</text><text x="14" y="51" class="tiny muted">critical · 8443</text></g>
+
+  <g transform="translate(286 342)"><rect width="152" height="80" class="node"/><text x="14" y="28" class="label">Physical Table</text><text x="14" y="51" class="tiny muted">telemetry source</text></g>
+  <g transform="translate(470 342)"><rect width="164" height="80" class="node"/><text x="14" y="28" class="label">Table Controller</text><text x="14" y="51" class="tiny muted">device boundary</text></g>
+  <g transform="translate(666 342)"><rect width="164" height="80" class="node"/><text x="14" y="28" class="label">MQTT Gateway</text><text x="14" y="51" class="tiny muted">MQTTS · 8883</text></g>
+  <g transform="translate(862 342)"><rect width="164" height="80" class="node node-red"/><text x="14" y="28" class="label">RabbitMQ Work Queue</text><text x="14" y="51" class="tiny muted">AMQP · settlement</text></g>
+  <g transform="translate(1058 342)"><rect width="164" height="80" class="node"/><text x="14" y="28" class="label">Kafka Durable Log</text><text x="14" y="51" class="tiny muted">casino.events</text></g>
+  <g transform="translate(1252 342)"><rect width="72" height="80" class="node"/><text x="10" y="28" class="label">Consumer</text><text x="10" y="51" class="tiny muted">settlement</text></g>
+  <g transform="translate(1058 455)"><rect width="164" height="70" class="node node-purple"/><text x="14" y="27" class="label">Vision Weak Feature</text><text x="14" y="50" class="tiny muted">observer only</text></g>
+  <g transform="translate(1252 455)"><rect width="72" height="70" class="node node-purple"/><text x="9" y="27" class="label">Behavior</text><text x="9" y="50" class="tiny muted">weak</text></g>
+
+  <g transform="translate(1058 207)"><rect width="160" height="80" class="node"/><text x="14" y="28" class="label">Settlement DB</text><text x="14" y="51" class="tiny muted">PostgreSQL · 5432</text></g>
+  <g transform="translate(1252 207)"><rect width="72" height="80" class="node"/><text x="9" y="28" class="label">Finance</text><text x="9" y="51" class="tiny muted">boundary</text></g>
+  <g transform="translate(1058 550)"><rect width="164" height="80" class="node"/><text x="14" y="28" class="label">Offsite Backup Vault</text><text x="14" y="51" class="tiny muted">separate trust domain</text></g>
+  <g transform="translate(1252 550)"><rect width="72" height="80" class="node"/><text x="9" y="28" class="label">Restore</text><text x="9" y="51" class="tiny muted">tested</text></g>
+
+  <g transform="translate(286 670)"><rect width="138" height="80" class="node"/><text x="14" y="28" class="label">Master JSON</text><text x="14" y="51" class="tiny muted">canonical state</text></g>
+  <g transform="translate(466 670)"><rect width="164" height="80" class="node"/><text x="14" y="28" class="label">Drift Engine</text><text x="14" y="51" class="tiny muted">deterministic compare</text></g>
+  <g transform="translate(672 670)"><rect width="164" height="80" class="node"/><text x="14" y="28" class="label">QA Human Review</text><text x="14" y="51" class="tiny muted">authorization boundary</text></g>
+  <g transform="translate(878 670)"><rect width="82" height="80" class="node"/><text x="12" y="28" class="label">Fencing</text><text x="12" y="51" class="tiny muted">external</text></g>
+  <g transform="translate(1050 670)"><rect width="132" height="80" class="node"/><text x="14" y="28" class="label">Control Quorum</text><text x="14" y="51" class="tiny muted">3 members</text></g>
+  <g transform="translate(1050 790)"><rect width="132" height="70" class="node"/><text x="14" y="27" class="label">Sentinel Oracle</text><text x="14" y="49" class="tiny muted">review adapter</text></g>
+
+  <rect x="1342" y="64" width="258" height="836" class="panel"/><text x="1362" y="100" class="plane">INSPECTOR</text>
+  <text x="1362" y="132" class="small muted">Selected node</text><text x="1362" y="158" class="label">RabbitMQ Work Queue</text>
+  <text x="1362" y="203" class="tiny muted">GREKO PLANE</text><rect x="1362" y="215" width="218" height="36" class="control"/><text x="1374" y="238" class="small">Event</text>
+  <text x="1362" y="280" class="tiny muted">QUEUES</text><rect x="1362" y="292" width="218" height="52" class="control"/><text x="1374" y="315" class="small">settlement, reconciliation</text>
+  <text x="1362" y="373" class="tiny muted">PORTS</text><rect x="1362" y="385" width="218" height="36" class="control"/><text x="1374" y="408" class="small">5671, 15672</text>
+  <text x="1362" y="451" class="tiny muted">VALIDATION STATUS</text><rect x="1362" y="463" width="218" height="36" class="control"/><text x="1374" y="486" class="small">Not recorded</text>
+  <text x="1362" y="542" class="plane">DIAGNOSTICS</text><rect x="1362" y="558" width="218" height="70" fill="#10251c" stroke="#2b845d" rx="5"/><text x="1375" y="584" class="label" fill="#75d6a7">VALID GRAPH</text><text x="1375" y="607" class="tiny muted">No validation findings.</text>
+  <text x="1100" y="880" class="tiny muted">LOCAL · REVIEW ONLY</text>
+</svg>

@@ -1,0 +1,40 @@
+name: Node or edge proposal
+description: Propose a provider-neutral topology primitive.
+title: "ir: "
+labels: [ir]
+body:
+  - type: dropdown
+    id: primitive
+    attributes:
+      label: Primitive
+      options: [Node, Edge, Property]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Serialized name
+      placeholder: telemetry_observer
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Provider-neutral contract
+      description: Define meaning, direction, valid endpoints, and required properties.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Compile-time validation
+      description: What invalid states should the compiler reject or warn about?
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: Safety boundary
+      options:
+        - label: This proposal describes architecture and does not add operational attack or deployment behavior.
+          required: true

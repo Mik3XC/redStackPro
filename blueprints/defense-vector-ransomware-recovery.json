@@ -1,0 +1,25 @@
+{
+  "version":1,"name":"Vector Lab · Ransomware Recovery","mode":"defense","provider":"aws",
+  "nodes":[
+    {"id":"corp-network","kind":"network","props":{"label":"Corporate Network","cidr":"10.90.0.0/24"},"position":{"x":30,"y":210}},
+    {"id":"dc","kind":"domain_controller","props":{"label":"CORP-DC01","domain":"corp.example","forest":"corp.example","criticality":"critical"},"position":{"x":240,"y":70}},
+    {"id":"user-pc","kind":"workstation","props":{"label":"Finance Workstation","domain":"corp.example","ports":[3389],"criticality":"high"},"position":{"x":240,"y":260}},
+    {"id":"file-server","kind":"member_server","props":{"label":"Finance File Server","domain":"corp.example","role":"file-server","ports":[445],"criticality":"critical"},"position":{"x":470,"y":170}},
+    {"id":"primary-storage","kind":"storage_array","props":{"label":"Primary File Storage","product":"Storage Array","storage_protocol":"SMB, NFS","replication_role":"primary","criticality":"critical"},"position":{"x":690,"y":100}},
+    {"id":"backup-vault","kind":"backup_vault","props":{"label":"Offline Backup Vault","plane":"recovery","trust_domain":"recovery.internal","criticality":"critical"},"position":{"x":690,"y":280}},
+    {"id":"restore-lab","kind":"recovery_test_environment","props":{"label":"Isolated Restore Test","plane":"recovery","trust_domain":"recovery-test.internal"},"position":{"x":910,"y":280}},
+    {"id":"soc","kind":"siem","props":{"label":"SOC Detection Oracle","role":"central-telemetry"},"position":{"x":910,"y":70}}
+  ],
+  "edges":[
+    {"from":"corp-network","to":"dc","kind":"network_reachability"},
+    {"from":"corp-network","to":"user-pc","kind":"network_reachability"},
+    {"from":"dc","to":"user-pc","kind":"domain_join"},
+    {"from":"dc","to":"file-server","kind":"domain_join"},
+    {"from":"file-server","to":"primary-storage","kind":"depends_on"},
+    {"from":"primary-storage","to":"backup-vault","kind":"offsite_backup"},
+    {"from":"backup-vault","to":"restore-lab","kind":"restore_test"},
+    {"from":"soc","to":"file-server","kind":"observes"},
+    {"from":"soc","to":"user-pc","kind":"observes"}
+  ],
+  "metadata":{"purpose":"Synthetic ransomware detection, isolation, backup, and restore review","intentionally_weak":true,"live_target":false}
+}

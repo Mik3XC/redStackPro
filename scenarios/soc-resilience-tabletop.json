@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "soc-resilience-tabletop",
+  "name": "SOC and Resilience Capability Binding",
+  "target_range": "defense-soc-ha-dr",
+  "steps": [
+    {
+      "id": "review-dr-network-policy",
+      "stage": "recon",
+      "technique": "T1046",
+      "targets": ["panos-dr-fw"],
+      "action": {"runner": "tabletop", "test_id": "T1046-review"},
+      "requires": {
+        "node_kinds": ["firewall"],
+        "network_paths": [["warm-dr-site", "panos-dr-fw"]],
+        "capabilities": [
+          {"capability":"network_policy","required":true,"adapter":"panos"},
+          {"capability":"detection_analytics","required":false,"adapter":"sentinel"}
+        ]
+      },
+      "telemetry": ["Firewall policy decision", "Modeled service-discovery event"],
+      "detection": "sigma/dr-network-policy-review.yml",
+      "notes": "Compiles review artifacts only; no policy is changed and no service discovery occurs."
+    },
+    {
+      "id": "review-storage-recovery-oracle",
+      "stage": "actions_on_objectives",
+      "technique": "T1486",
+      "targets": ["alletra-primary"],
+      "action": {"runner": "tabletop", "test_id": "T1486-review"},
+      "requires": {
+        "node_kinds": ["storage_array"],
+        "network_paths": [["primary-site", "alletra-primary"]],
+        "capabilities": [
+          {"capability":"endpoint_telemetry","required":false,"adapter":"falcon"},
+          {"capability":"detection_analytics","required":true,"adapter":"sentinel"},
+          {"capability":"ontology_ingest","required":false,"adapter":"palantir"},
+          {"capability":"data_lake","required":false,"adapter":"microsoft-fabric"}
+        ]
+      },
+      "telemetry": ["Synthetic file-impact event", "Storage replication health", "Recovery-point evidence"],
+      "detection": "sigma/storage-recovery-oracle.yml",
+      "notes": "Palantir and Fabric intentionally remain honest unbound stubs in rSP 3."
+    }
+  ],
+  "metadata":{"execution":"disabled","purpose":"capability registry and graceful degradation example"}
+}

@@ -1,0 +1,44 @@
+name: Provider or capability adapter
+description: Propose a deterministic, review-only adapter.
+title: "adapter: "
+labels: [adapter]
+body:
+  - type: dropdown
+    id: adapter_type
+    attributes:
+      label: Adapter type
+      options:
+        - Infrastructure provider
+        - Firewall or network policy
+        - SOC or detection analytics
+        - EDR or endpoint telemetry
+        - Data or ontology plane
+    validations:
+      required: true
+  - type: input
+    id: vendor
+    attributes:
+      label: Provider or vendor
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Supported capabilities and node kinds
+      description: List only contracts the adapter can render honestly.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Proposed review-only output
+      description: Describe files and placeholders. Do not include credentials or live API calls.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: Safety boundary
+      options:
+        - label: This proposal does not add deployment, credentials, live network access, or command execution.
+          required: true

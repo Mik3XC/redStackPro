@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Authorized Kubernetes Assessment Plan",
+  "mode": "offense",
+  "provider": "azure",
+  "nodes": [
+    {"id":"assessment-network","kind":"network","props":{"label":"Isolated Assessment Network"},"position":{"x":45,"y":180}},
+    {"id":"assessor","kind":"operator","props":{"label":"Authorized Assessor"},"position":{"x":260,"y":45}},
+    {"id":"assessment-jumpbox","kind":"jumpbox","props":{"label":"Assessment Jumpbox","access_mode":"wireguard","operators":["assessor"]},"position":{"x":260,"y":180}},
+    {"id":"target-cluster","kind":"kubernetes_cluster","props":{"label":"Disposable Target Cluster"},"position":{"x":500,"y":180}},
+    {"id":"training-namespace","kind":"kubernetes_namespace","props":{"label":"Training Namespace"},"position":{"x":730,"y":105}},
+    {"id":"test-harness","kind":"kubernetes_workload","props":{"label":"Benign Test Harness","role":"assessment-fixture"},"position":{"x":730,"y":270}},
+    {"id":"assessment-evidence","kind":"collector","props":{"label":"Assessment Evidence","role":"audit-only"},"position":{"x":500,"y":350}}
+  ],
+  "edges": [
+    {"from":"assessment-network","to":"assessment-jumpbox","kind":"network_reachability"},
+    {"from":"assessment-network","to":"target-cluster","kind":"network_reachability"},
+    {"from":"assessor","to":"assessment-jumpbox","kind":"manages"},
+    {"from":"target-cluster","to":"training-namespace","kind":"contains"},
+    {"from":"training-namespace","to":"test-harness","kind":"contains"},
+    {"from":"assessment-evidence","to":"target-cluster","kind":"observes"}
+  ],
+  "metadata":{"purpose":"Authorized Kubernetes control validation using benign fixtures","authorization_required":true,"deployment_execution":false}
+}

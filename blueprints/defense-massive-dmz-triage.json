@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Massive DMZ and Data-Service Triage Map",
+  "mode": "defense",
+  "provider": "aws",
+  "nodes": [
+    {"id":"internet","kind":"internet_endpoint","props":{"label":"Modeled Internet Boundary","exposure":"internet","zone":"external","mitre_techniques":["T1590.004","T1595.001"],"kill_chain_phase":"reconnaissance"},"position":{"x":20,"y":210}},
+    {"id":"edge-nat","kind":"nat_gateway","props":{"label":"Edge NAT","zone":"edge","criticality":"high"},"position":{"x":175,"y":210}},
+    {"id":"edge-firewall","kind":"firewall","props":{"label":"Edge Firewall","zone":"edge","criticality":"critical"},"position":{"x":330,"y":210}},
+    {"id":"public-dmz","kind":"dmz","props":{"label":"Public DMZ","exposure":"dmz","zone":"dmz"},"position":{"x":485,"y":210}},
+    {"id":"public-lb","kind":"load_balancer","props":{"label":"Public Load Balancer","service":"HTTPS","ports":[443],"exposure":"internet","zone":"dmz"},"position":{"x":640,"y":65}},
+    {"id":"customer-api","kind":"application","props":{"label":"Customer API","product":"API service","service":"HTTPS","ports":[8443],"exposure":"dmz","zone":"application","criticality":"critical"},"position":{"x":640,"y":210}},
+    {"id":"admin-portal","kind":"application","props":{"label":"Admin Portal","product":"Web administration","service":"HTTPS","ports":[443],"exposure":"dmz","zone":"management","criticality":"critical"},"position":{"x":640,"y":355}},
+    {"id":"rabbit-orders","kind":"message_broker","props":{"label":"RabbitMQ Orders","product":"RabbitMQ","service":"AMQP","ports":[5671,5672,15672],"exposure":"internal","zone":"messaging","criticality":"critical"},"position":{"x":815,"y":35}},
+    {"id":"amq-events","kind":"message_broker","props":{"label":"AMQ Events","product":"ActiveMQ / AMQ","service":"JMS / AMQP","ports":[5672,61616,8161],"exposure":"internal","zone":"messaging","criticality":"high"},"position":{"x":815,"y":130}},
+    {"id":"mongo-catalog","kind":"database","props":{"label":"MongoDB Catalog","product":"MongoDB","service":"MongoDB","ports":[27017],"exposure":"internal","zone":"data","criticality":"critical"},"position":{"x":815,"y":225}},
+    {"id":"couch-documents","kind":"database","props":{"label":"CouchDB Documents","product":"CouchDB","service":"HTTP database","ports":[5984,6984],"exposure":"internal","zone":"data","criticality":"high"},"position":{"x":815,"y":320}},
+    {"id":"db2-finance","kind":"database","props":{"label":"DB2 Finance","product":"IBM DB2","service":"DB2","ports":[50000],"exposure":"internal","zone":"restricted-data","criticality":"critical"},"position":{"x":815,"y":415}},
+    {"id":"evidence-note","kind":"triage_finding","props":{"label":"Observed DMZ Dependency","validation_status":"needs_validation","notes":"Architecture review indicates the customer API depends on messaging and data services. Validate firewall policy and confirm management ports are not reachable from the DMZ.","mitre_techniques":["T1590.003","T1590.004"],"kill_chain_phase":"reconnaissance"},"position":{"x":485,"y":410}}
+  ],
+  "edges": [
+    {"from":"internet","to":"edge-nat","kind":"routes_to"},
+    {"from":"edge-nat","to":"edge-firewall","kind":"routes_to"},
+    {"from":"edge-firewall","to":"public-dmz","kind":"routes_to"},
+    {"from":"public-dmz","to":"public-lb","kind":"routes_to"},
+    {"from":"public-lb","to":"customer-api","kind":"routes_to"},
+    {"from":"public-lb","to":"admin-portal","kind":"potential_path"},
+    {"from":"customer-api","to":"rabbit-orders","kind":"depends_on"},
+    {"from":"customer-api","to":"amq-events","kind":"depends_on"},
+    {"from":"customer-api","to":"mongo-catalog","kind":"depends_on"},
+    {"from":"customer-api","to":"couch-documents","kind":"depends_on"},
+    {"from":"admin-portal","to":"db2-finance","kind":"potential_path"},
+    {"from":"evidence-note","to":"customer-api","kind":"observes"}
+  ],
+  "metadata":{"purpose":"Offline CISA-style exposure triage and attack-surface hypothesis mapping","authorization_required":true,"live_scanning":false,"deployment_execution":false}
+}

@@ -1,0 +1,10 @@
+/target/
+/export/
+/export-*/
+/.DS_Store
+*.tfstate
+*.tfstate.*
+.terraform/
+*.pem
+*.key
+.env

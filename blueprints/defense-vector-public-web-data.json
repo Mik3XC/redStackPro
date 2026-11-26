@@ -1,0 +1,19 @@
+{
+  "version":1,"name":"Vector Lab · Public Web to Data","mode":"defense","provider":"azure",
+  "nodes":[
+    {"id":"internet","kind":"internet_endpoint","props":{"label":"Modeled Internet","exposure":"internet"},"position":{"x":30,"y":200}},
+    {"id":"public-lb","kind":"load_balancer","props":{"label":"Public Load Balancer","service":"HTTPS","ports":[443],"exposure":"internet","zone":"edge"},"position":{"x":220,"y":200}},
+    {"id":"tomcat-war","kind":"application","props":{"label":"Tomcat WAR Application","product":"Apache Tomcat","service":"HTTP/WAR","ports":[8080],"exposure":"dmz","zone":"app","criticality":"high"},"position":{"x":430,"y":200}},
+    {"id":"rabbit","kind":"message_broker","props":{"label":"RabbitMQ Settlement Queue","product":"RabbitMQ","service":"AMQP","ports":[5672,15672],"exposure":"internal","zone":"data","queues":["settlement"]},"position":{"x":650,"y":110}},
+    {"id":"mongo","kind":"database","props":{"label":"MongoDB Customer Data","product":"MongoDB","service":"MongoDB","ports":[27017],"exposure":"internal","zone":"data","criticality":"critical"},"position":{"x":650,"y":290}},
+    {"id":"finding","kind":"triage_finding","props":{"label":"Application path reaches broker and database","validation_status":"needs_validation","mitre_techniques":["T1190","T1046"],"notes":"Review WAF, app identity, broker management isolation, database ingress, and egress policy."},"position":{"x":880,"y":200}}
+  ],
+  "edges":[
+    {"from":"internet","to":"public-lb","kind":"routes_to"},
+    {"from":"public-lb","to":"tomcat-war","kind":"routes_to"},
+    {"from":"tomcat-war","to":"rabbit","kind":"depends_on"},
+    {"from":"tomcat-war","to":"mongo","kind":"depends_on"},
+    {"from":"finding","to":"tomcat-war","kind":"potential_path"}
+  ],
+  "metadata":{"purpose":"Synthetic public-web dependency and data-boundary review","intentionally_weak":true,"live_target":false}
+}

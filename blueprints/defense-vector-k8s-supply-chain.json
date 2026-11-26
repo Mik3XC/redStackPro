@@ -1,0 +1,21 @@
+{
+  "version":1,"name":"Vector Lab · Kubernetes Supply Chain","mode":"defense","provider":"aws",
+  "nodes":[
+    {"id":"internet","kind":"internet_endpoint","props":{"label":"Modeled Internet","exposure":"internet"},"position":{"x":30,"y":220}},
+    {"id":"public-api","kind":"api_gateway","props":{"label":"Public API","service":"HTTPS API","ports":[443],"exposure":"internet","zone":"edge"},"position":{"x":220,"y":220}},
+    {"id":"registry","kind":"container_registry","props":{"label":"Shared Container Registry","product":"OCI Registry","service":"Image registry","ports":[443],"exposure":"internal","criticality":"high"},"position":{"x":420,"y":70}},
+    {"id":"lab-cluster","kind":"kubernetes_cluster","props":{"label":"Payments Cluster","zone":"cluster"},"position":{"x":420,"y":260}},
+    {"id":"payments","kind":"kubernetes_namespace","props":{"label":"Payments Namespace"},"position":{"x":630,"y":260}},
+    {"id":"checkout","kind":"kubernetes_workload","props":{"label":"Checkout Workload","product":"Containerized API","service":"HTTP","ports":[8080],"criticality":"high"},"position":{"x":840,"y":260}},
+    {"id":"finding","kind":"triage_finding","props":{"label":"Shared registry feeds public workload","validation_status":"needs_validation","mitre_techniques":["T1190"],"notes":"Review image signing, admission policy, workload identity, network policy, and registry audit logs."},"position":{"x":840,"y":70}}
+  ],
+  "edges":[
+    {"from":"internet","to":"public-api","kind":"routes_to"},
+    {"from":"public-api","to":"checkout","kind":"routes_to"},
+    {"from":"lab-cluster","to":"payments","kind":"contains"},
+    {"from":"payments","to":"checkout","kind":"contains"},
+    {"from":"registry","to":"checkout","kind":"depends_on"},
+    {"from":"finding","to":"registry","kind":"potential_path"}
+  ],
+  "metadata":{"purpose":"Synthetic Kubernetes image-supply and public-workload review","intentionally_weak":true,"live_target":false}
+}

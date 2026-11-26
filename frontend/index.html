@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>redStackPro · Visual Range Compiler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <div class="splash-mark">RS</div>
+    <strong>redStackPro</strong>
+    <span>VISUAL RANGE COMPILER</span>
+    <div class="splash-loader"><i></i></div>
+    <small id="splashStatus">Loading compiler workspace…</small>
+  </div>
+  <header class="topbar">
+    <div class="brand"><span class="mark">RS</span><div><strong>redStackPro</strong><small>VISUAL RANGE COMPILER</small></div></div>
+    <div class="view-controls" aria-label="Workspace view controls">
+      <button id="libraryToggle" class="ghost" type="button" aria-pressed="false" title="Collapse node library">Library</button>
+      <button id="inspectorToggle" class="ghost" type="button" aria-pressed="false" title="Collapse inspector">Inspector</button>
+      <button id="fullscreenToggle" class="ghost" type="button" aria-pressed="false" title="Enter full screen">Full screen</button>
+    </div>
+    <label>Mode<select id="mode"><option value="defense">Defense</option><option value="offense">Offense planning</option></select></label>
+    <label>Provider<select id="provider"><option value="aws">AWS</option><option value="gcp">GCP</option><option value="azure">Azure</option></select></label>
+    <div id="validationBadge" class="badge neutral">Not validated</div>
+    <button id="validateButton" class="secondary">Validate</button>
+    <button id="reconButton" class="secondary">Analyze model</button>
+    <button id="vectorBenchButton" class="vector-toggle">Vector Bench</button>
+    <button id="compileButton" class="primary">Compile preview</button>
+  </header>
+
+  <main class="workspace">
+    <aside class="palette panel">
+      <div id="infrastructureLibrary">
+      <div class="panel-title">NODE LIBRARY</div>
+      <p class="hint">Drag by adding, then position on canvas.</p>
+      <div id="paletteNodes" class="palette-list"></div>
+      <div class="panel-title section-title">CONNECTIONS</div>
+      <select id="edgeKind">
+        <option value="network_reachability">Network reachability</option>
+        <option value="domain_join">Domain join</option>
+        <option value="manages">Manages</option>
+        <option value="parent_child_trust">Parent/child trust</option>
+        <option value="cross_forest_trust">Cross-forest trust</option>
+        <option value="contains">Contains</option>
+        <option value="observes">Observes</option>
+        <option value="routes_to">Routes to</option>
+        <option value="depends_on">Depends on</option>
+        <option value="potential_path">Potential path</option>
+        <option value="hosted_in">Hosted in CIDR</option>
+        <option value="maps_to">NAT maps to</option>
+        <option value="telemetry">Telemetry</option>
+        <option value="mqtt">MQTT</option>
+        <option value="amqp">AMQP</option>
+        <option value="bridge">Event bridge</option>
+        <option value="consume">Consume</option>
+        <option value="transaction">Transaction</option>
+        <option value="subscribes">Subscribes</option>
+        <option value="quorum_member">Quorum member</option>
+        <option value="fences">External fencing</option>
+        <option value="offsite_backup">Offsite backup</option>
+        <option value="restore_test">Restore test</option>
+        <option value="irreversible_action">Irreversible action</option>
+        <option value="authorizes">Human authorizes</option>
+        <option value="compares_against">Compares against authority</option>
+      </select>
+      <button id="connectButton" class="secondary wide">Connect nodes</button>
+      <div class="panel-title section-title">EXAMPLES</div>
+      <select id="examplePicker" aria-label="Example blueprint"><option>Loading examples…</option></select>
+      <button id="loadExample" class="ghost wide">Load selected example</button>
+      <div class="panel-title section-title">INFRASTRUCTURE CATALOG</div>
+      <select id="servicePreset" aria-label="Infrastructure service"></select>
+      <button id="addService" class="ghost wide">Add service node</button>
+      </div>
+      <div id="vectorLibrary" hidden>
+        <div class="panel-title vector-title">PURPLE TEAM VECTORS</div>
+        <p class="hint">Search all ATT&amp;CK domains with friendly terms. Select a node, then use Add or drag a compatible card. Simulations are synthetic and offline.</p>
+        <div class="vector-filter-row">
+          <label class="vector-checkbox"><input id="compatibleOnly" type="checkbox"> Compatible now</label>
+          <button id="clearVectorSearch" class="ghost" type="button">Clear searches</button>
+        </div>
+        <div id="attackCatalogStatus" class="catalog-status">Guided exercises ready · loading ATT&amp;CK catalog when opened</div>
+        <div id="vectorSearchGroups" class="vector-search-groups">
+          <details class="vector-domain" data-domain="guided" open>
+            <summary><span>Guided exercises</span><small id="guidedCount">0</small></summary>
+            <input id="guidedVectorSearch" type="search" placeholder="Try RDP, remote, ports, WAR…" autocomplete="off">
+            <div id="guidedVectorCards" class="vector-cards"></div>
+          </details>
+          <details class="vector-domain" data-domain="enterprise-attack" open>
+            <summary><span>Enterprise ATT&amp;CK</span><small id="enterpriseCount">Loading…</small></summary>
+            <input id="enterpriseVectorSearch" type="search" placeholder="DDoS, CryptoLocker, SSH, pipe…" autocomplete="off">
+            <div id="enterpriseVectorCards" class="vector-cards"></div>
+          </details>
+          <details class="vector-domain" data-domain="mobile-attack">
+            <summary><span>Mobile ATT&amp;CK</span><small id="mobileCount">Loading…</small></summary>
+            <input id="mobileVectorSearch" type="search" placeholder="Android, iOS, SMS, jailbreak…" autocomplete="off">
+            <div id="mobileVectorCards" class="vector-cards"></div>
+          </details>
+          <details class="vector-domain" data-domain="ics-attack">
+            <summary><span>ICS ATT&amp;CK</span><small id="icsCount">Loading…</small></summary>
+            <input id="icsVectorSearch" type="search" placeholder="PLC, HMI, fieldbus, safety…" autocomplete="off">
+            <div id="icsVectorCards" class="vector-cards"></div>
+          </details>
+        </div>
+        <div class="panel-title section-title">BENCH QUEUE</div>
+        <div id="vectorQueue" class="vector-queue"><div class="empty-copy">No vectors queued.</div></div>
+        <button id="runVectorBench" class="vector-run wide">Run offline simulation</button>
+        <button id="compileScenario" class="secondary wide">Compile scenario artifacts</button>
+        <button id="downloadScenario" class="ghost wide">Download scenario JSON</button>
+        <button id="clearVectorBench" class="ghost wide">Clear bench</button>
+      </div>
+    </aside>
+
+    <section class="canvas-shell">
+      <div class="canvas-toolbar">
+        <input id="topologyName" value="Untitled Range" aria-label="Topology name" readonly>
+        <button id="editNameButton" class="ghost" type="button">Edit name</button>
+        <span id="canvasStatus">0 nodes · 0 edges</span>
+        <div class="map-controls" aria-label="Map navigation">
+          <button id="panLeft" class="ghost map-button" type="button" title="Pan left" aria-label="Pan left">←</button>
+          <button id="panUp" class="ghost map-button" type="button" title="Pan up" aria-label="Pan up">↑</button>
+          <button id="panDown" class="ghost map-button" type="button" title="Pan down" aria-label="Pan down">↓</button>
+          <button id="panRight" class="ghost map-button" type="button" title="Pan right" aria-label="Pan right">→</button>
+          <button id="zoomOut" class="ghost map-button" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+          <span id="viewScale" class="view-scale">100%</span>
+          <button id="zoomIn" class="ghost map-button" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="fitMap" class="ghost" type="button" title="Fit the entire topology">Fit map</button>
+          <button id="centerSelection" class="ghost" type="button" title="Center the selected node">Focus node</button>
+        </div>
+        <button id="downloadButton" class="ghost">Download topology JSON</button>
+      </div>
+      <div id="canvas" class="canvas" tabindex="0">
+        <div id="canvasViewport" class="canvas-viewport">
+          <svg id="edges" aria-hidden="true"></svg>
+        </div>
+        <div class="empty-state" id="emptyState"><strong>Build an authorized range</strong><span>Add nodes from the library. The canvas never deploys infrastructure.</span></div>
+      </div>
+    </section>
+
+    <aside class="inspector panel">
+      <div class="panel-title">INSPECTOR</div>
+      <div id="inspectorEmpty" class="empty-copy">Select a node to edit its provider-neutral properties.</div>
+      <form id="inspectorForm" hidden>
+        <label>ID<input id="nodeId" autocomplete="off"></label>
+        <label>Label<input id="nodeLabel" autocomplete="off"></label>
+        <label>Domain<input id="nodeDomain" placeholder="lab.example" autocomplete="off"></label>
+        <label>Forest<input id="nodeForest" placeholder="lab.example" autocomplete="off"></label>
+        <label>Role<input id="nodeRole" placeholder="telemetry, file-server…" autocomplete="off"></label>
+        <label>Product<input id="nodeProduct" placeholder="RabbitMQ, MongoDB…" autocomplete="off"></label>
+        <label>Vendor<input id="nodeVendor" placeholder="Cisco, Palo Alto, Fortinet, HPE…" autocomplete="off"></label>
+        <label>Model<input id="nodeModel" placeholder="Secure Firewall 4245, PA-560…" autocomplete="off"></label>
+        <label>Capability adapter<input id="nodeAdapterId" list="adapterOptions" placeholder="sentinel, panos, falcon…" autocomplete="off"><datalist id="adapterOptions"><option value="sentinel"><option value="panos"><option value="falcon"><option value="palantir"><option value="microsoft-fabric"><option value="network-fabric"></datalist></label>
+        <label>GREKO plane<select id="nodePlane"><option value="">Not assigned</option><option value="service">Service</option><option value="event">Event</option><option value="storage">Storage</option><option value="recovery">Recovery</option><option value="identity_control">Identity &amp; Control</option></select></label>
+        <label>Topics<input id="nodeTopics" placeholder="casino.events, audit.events" autocomplete="off"></label>
+        <label>Queues<input id="nodeQueues" placeholder="settlement, reconciliation" autocomplete="off"></label>
+        <label>Output mode<select id="nodeOutputMode"><option value="">Not set</option><option value="weak_feature">Weak feature</option><option value="evidence">Evidence</option><option value="verdict">Verdict</option></select></label>
+        <label>Authority role<input id="nodeAuthorityRole" placeholder="canonical_state, comparison, human_review…" autocomplete="off"></label>
+        <label>Canonical-state contract<input id="nodeCanonicalState" placeholder="casino-master.json" autocomplete="off"></label>
+        <label>Quorum group<input id="nodeQuorumGroup" placeholder="greko-control" autocomplete="off"></label>
+        <label>Trust domain<input id="nodeTrustDomain" placeholder="greko-control.internal" autocomplete="off"></label>
+        <label>HA mode<select id="nodeHaMode"><option value="">Not set</option><option value="active_active">Active / active</option><option value="active_passive">Active / passive</option><option value="standalone">Standalone</option></select></label>
+        <label>Site tier<select id="nodeSiteTier"><option value="">Not a site</option><option value="primary">Primary</option><option value="dr_hot">Hot DR</option><option value="dr_warm">Warm DR</option><option value="dr_cold">Cold DR</option></select></label>
+        <label>Replication role<select id="nodeReplicationRole"><option value="">Not set</option><option value="primary">Primary</option><option value="synchronous_replica">Synchronous replica</option><option value="asynchronous_replica">Asynchronous replica</option><option value="backup_replica">Backup replica</option></select></label>
+        <label>Storage protocol<input id="nodeStorageProtocol" placeholder="NVMe/TCP, FC, iSCSI, NFS, S3…" autocomplete="off"></label>
+        <label>Service<input id="nodeService" placeholder="AMQP, database…" autocomplete="off"></label>
+        <label>Ports<input id="nodePorts" placeholder="5672, 15672" inputmode="numeric"></label>
+        <label>Exposure<select id="nodeExposure"><option value="">Not assessed</option><option value="internal">Internal</option><option value="dmz">DMZ</option><option value="internet">Internet</option></select></label>
+        <label>Zone<input id="nodeZone" placeholder="edge, dmz, app, data" autocomplete="off"></label>
+        <label>CIDR<input id="nodeCidr" placeholder="10.40.0.0/24" autocomplete="off"></label>
+        <label>Address / pool<input id="nodeAddress" placeholder="198.51.100.20–219" autocomplete="off"></label>
+        <label>NAT mapping<input id="nodeNatMapping" placeholder="1:1 public pool → app pool" autocomplete="off"></label>
+        <label>Instance count<input id="nodeInstanceCount" type="number" min="1" max="100000" placeholder="200"></label>
+        <label>Environment<input id="nodeEnvironment" placeholder="production, backup…" autocomplete="off"></label>
+        <label>Availability zone<input id="nodeAvailabilityZone" placeholder="primary, recovery…" autocomplete="off"></label>
+        <label>Criticality<select id="nodeCriticality"><option value="">Not assessed</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></label>
+        <label>Validation status<select id="nodeValidationStatus"><option value="">Not recorded</option><option value="needs_validation">Needs validation</option><option value="in_review">In review</option><option value="validated">Validated</option><option value="disputed">Disputed</option></select></label>
+        <label>MITRE techniques<select id="nodeMitre" multiple size="7"><option value="T1590">T1590 · Gather Network Information</option><option value="T1590.003">T1590.003 · Network Trust Dependencies</option><option value="T1590.004">T1590.004 · Network Topology</option><option value="T1590.005">T1590.005 · IP Addresses</option><option value="T1590.006">T1590.006 · Network Security Appliances</option><option value="T1595.001">T1595.001 · Scanning IP Blocks</option><option value="T1595.002">T1595.002 · Vulnerability Scanning</option></select></label>
+        <label>Kill Chain phase<select id="nodeKillChain"><option value="">Not tagged</option><option value="reconnaissance">Reconnaissance</option><option value="weaponization">Weaponization</option><option value="delivery">Delivery</option><option value="exploitation">Exploitation</option><option value="installation">Installation</option><option value="command_and_control">Command &amp; Control</option><option value="actions_on_objectives">Actions on Objectives</option></select></label>
+        <label>Evidence / notes<textarea id="nodeNotes" rows="4" placeholder="Record source, timestamp, observation, owner, and uncertainty."></textarea></label>
+        <label><span id="accessModeLabel">Defender access</span><select id="nodeAccess"><option value="">Not set</option><option value="public">Public</option><option value="wireguard">WireGuard</option><option value="openvpn">OpenVPN</option></select></label>
+        <label><span id="operatorsLabel">SOC analysts</span><input id="nodeOperators" placeholder="analyst-a, analyst-b" autocomplete="off"></label>
+        <button id="deleteNode" type="button" class="danger wide">Remove node</button>
+      </form>
+      <div class="panel-title section-title">DIAGNOSTICS</div>
+      <div id="diagnostics" class="diagnostics"><div class="empty-copy">Run validation to inspect the graph.</div></div>
+    </aside>
+  </main>
+
+  <dialog id="compileDialog">
+    <div class="dialog-header"><div><strong>Compile preview</strong><small>Generated files are review-only and were not written or deployed.</small></div><button id="closeDialog" class="ghost">Close</button></div>
+    <div id="compileSummary"></div>
+    <div id="fileList" class="file-list"></div>
+    <pre id="filePreview">Select a generated file.</pre>
+  </dialog>
+  <dialog id="reconDialog">
+    <div class="dialog-header"><div><strong>Offline model analysis</strong><small>No packets, sockets, DNS, or live targets are touched.</small></div><button id="closeRecon" class="ghost">Close</button></div>
+    <div id="reconSummary"></div>
+    <div id="reconResults" class="recon-results"></div>
+  </dialog>
+  <dialog id="vectorDialog" class="vector-dialog">
+    <div class="dialog-header"><div><strong>Purple Team Simulation Bench</strong><small>Synthetic tabletop results only—no network or authentication activity occurred.</small></div><button id="closeVectorDialog" class="ghost">Close</button></div>
+    <div id="vectorSummary"></div>
+    <div id="vectorResults" class="vector-results"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[package]
+name = "redstackpro"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clap.workspace = true
+redstack-compiler = { path = "../redstack-compiler" }
+redstack-ir = { path = "../redstack-ir" }
+serde_json.workspace = true
+

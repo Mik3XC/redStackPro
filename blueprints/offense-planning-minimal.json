@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Minimal Authorized Exercise Plan",
+  "mode": "offense",
+  "provider": "aws",
+  "nodes": [
+    {"id":"exercise-network","kind":"network","props":{"label":"Isolated Exercise Network"},"position":{"x":60,"y":180}},
+    {"id":"operator-alice","kind":"operator","props":{"label":"Authorized Operator"},"position":{"x":310,"y":55}},
+    {"id":"vpn-jumpbox","kind":"jumpbox","props":{"label":"VPN Jumpbox","access_mode":"wireguard","operators":["alice"]},"position":{"x":310,"y":190}},
+    {"id":"audit-collector","kind":"collector","props":{"label":"Exercise Audit Collector","role":"audit-only"},"position":{"x":580,"y":190}}
+  ],
+  "edges": [
+    {"from":"exercise-network","to":"vpn-jumpbox","kind":"network_reachability"},
+    {"from":"operator-alice","to":"vpn-jumpbox","kind":"manages"},
+    {"from":"audit-collector","to":"vpn-jumpbox","kind":"observes"}
+  ],
+  "metadata":{"purpose":"Access-path and audit planning only","authorization_required":true,"deployment_execution":false}
+}

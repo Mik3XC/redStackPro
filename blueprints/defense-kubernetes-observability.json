@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Kubernetes Defense and Observability Lab",
+  "mode": "defense",
+  "provider": "gcp",
+  "nodes": [
+    {"id":"lab-network","kind":"network","props":{"label":"Private Lab Network"},"position":{"x":50,"y":180}},
+    {"id":"defense-cluster","kind":"kubernetes_cluster","props":{"label":"Defense Cluster","role":"managed-cluster"},"position":{"x":280,"y":180}},
+    {"id":"security-tools","kind":"kubernetes_namespace","props":{"label":"Security Tools"},"position":{"x":520,"y":90}},
+    {"id":"workloads","kind":"kubernetes_namespace","props":{"label":"Application Workloads"},"position":{"x":520,"y":275}},
+    {"id":"telemetry-gateway","kind":"kubernetes_workload","props":{"label":"Telemetry Gateway","role":"telemetry"},"position":{"x":760,"y":70}},
+    {"id":"policy-auditor","kind":"kubernetes_workload","props":{"label":"Policy Auditor","role":"policy-audit"},"position":{"x":760,"y":190}},
+    {"id":"sample-service","kind":"kubernetes_workload","props":{"label":"Sample Service","role":"training-service"},"position":{"x":760,"y":310}}
+  ],
+  "edges": [
+    {"from":"lab-network","to":"defense-cluster","kind":"network_reachability"},
+    {"from":"defense-cluster","to":"security-tools","kind":"contains"},
+    {"from":"defense-cluster","to":"workloads","kind":"contains"},
+    {"from":"security-tools","to":"telemetry-gateway","kind":"contains"},
+    {"from":"security-tools","to":"policy-auditor","kind":"contains"},
+    {"from":"workloads","to":"sample-service","kind":"contains"},
+    {"from":"telemetry-gateway","to":"sample-service","kind":"observes"}
+  ],
+  "metadata":{"purpose":"NetworkPolicy, telemetry, and policy-validation exercises","authorization_required":true,"deployment_execution":false}
+}

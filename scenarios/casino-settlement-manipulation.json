@@ -1,0 +1,39 @@
+{
+  "version":1,
+  "id":"casino-settlement-manipulation",
+  "name":"Casino Settlement Manipulation · Detection and Recovery",
+  "target_range":"defense-casino-greko",
+  "steps":[
+    {
+      "id":"settlement-integrity-hypothesis","stage":"actions_on_objectives","technique":"T1565.002","targets":["settlement-consumer"],
+      "action":{"runner":"tabletop","test_id":"T1565.002-review"},
+      "requires":{"node_kinds":["event_consumer"],"network_paths":[["mqtt-gw","rabbitmq","kafka","settlement-consumer"]],"capabilities":[{"capability":"detection_analytics","required":true,"adapter":"sentinel"}]},
+      "telemetry":["Schema validation failure","Publisher identity","Consumer reconciliation"],"detection":"sigma/settlement-event-integrity.yml","notes":"Review a forged-transaction hypothesis; no event is published or changed."
+    },
+    {
+      "id":"deterministic-drift-comparison","stage":"detection","technique":"T1565.002","targets":["drift-engine"],
+      "action":{"runner":"tabletop","test_id":"master-state-comparison"},
+      "requires":{"node_kinds":["drift_engine"],"network_paths":[["drift-engine","master-json"]],"capabilities":[{"capability":"detection_analytics","required":true,"adapter":"sentinel"}]},
+      "telemetry":["Consumer hash mismatch","Expected runtime-set deviation"],"detection":"sigma/consumer-drift-mismatch.yml","notes":"Compare observed state with the canonical Master JSON contract."
+    },
+    {
+      "id":"quorum-fencing-review","stage":"containment","technique":"T1565.002","targets":["fencing-gw"],
+      "action":{"runner":"tabletop","test_id":"fencing-authorization-review"},
+      "requires":{"node_kinds":["fencing_gateway"],"network_paths":[["qa-review","fencing-gw"]],"capabilities":[]},
+      "telemetry":["Quorum health","Human authorization record","Fencing decision"],"detection":"sigma/quorum-fencing-review.yml","notes":"Review external fencing authority; no node is isolated."
+    },
+    {
+      "id":"weak-feature-human-review","stage":"human_review","technique":"T1565.002","targets":["qa-review"],
+      "action":{"runner":"tabletop","test_id":"weak-feature-review"},
+      "requires":{"node_kinds":["qa_review"],"network_paths":[["vision-1","kafka"]],"capabilities":[]},
+      "telemetry":["Vision weak feature","Behavioral weak feature","QA decision record"],"detection":"sigma/weak-feature-escalation.yml","notes":"Weak features inform a human decision and never become an autonomous verdict."
+    },
+    {
+      "id":"restore-validation","stage":"recovery","technique":"T1490","targets":["restore-lab"],
+      "action":{"runner":"tabletop","test_id":"restore-contract-review"},
+      "requires":{"node_kinds":["recovery_test_environment"],"network_paths":[["backup-vault","restore-lab"]],"capabilities":[]},
+      "telemetry":["Backup integrity evidence","Restore timestamp","Recovery verification sign-off"],"detection":"sigma/restore-validation-evidence.yml","notes":"Review recovery proof; no restore or infrastructure mutation is performed."
+    }
+  ],
+  "metadata":{"execution":"disabled","source":"The House That Watches Back","purpose":"GREKO closed-loop defense contract"}
+}

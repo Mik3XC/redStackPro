@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "SOC HA and Disaster Recovery",
+  "mode": "defense",
+  "provider": "aws",
+  "nodes": [
+    {"id":"internet-edge","kind":"internet_endpoint","props":{"label":"Modeled Internet Edge","exposure":"internet"},"position":{"x":40,"y":250}},
+    {"id":"primary-site","kind":"site","props":{"label":"Primary Data Center","site_tier":"primary","criticality":"critical"},"position":{"x":250,"y":70}},
+    {"id":"warm-dr-site","kind":"site","props":{"label":"Warm DR Site","site_tier":"dr_warm","replication_role":"asynchronous_replica","criticality":"high"},"position":{"x":250,"y":410}},
+    {"id":"cisco-fw-a","kind":"firewall","props":{"label":"Cisco Secure Firewall 4245 A","vendor":"Cisco","product":"Cisco Secure Firewall","model":"Secure Firewall 4245","ha_mode":"active_active","role":"datacenter-firewall","zone":"edge"},"position":{"x":470,"y":150}},
+    {"id":"cisco-fw-b","kind":"firewall","props":{"label":"Cisco Secure Firewall 4245 B","vendor":"Cisco","product":"Cisco Secure Firewall","model":"Secure Firewall 4245","ha_mode":"active_active","role":"datacenter-firewall","zone":"edge"},"position":{"x":470,"y":280}},
+    {"id":"security-fabric","kind":"security_fabric","props":{"label":"Security Control Fabric","vendor":"Fortinet","product":"Fortinet Security Fabric","role":"security-fabric"},"position":{"x":690,"y":70}},
+    {"id":"soc-siem","kind":"siem","props":{"label":"Microsoft Sentinel SOC","vendor":"Microsoft","product":"Microsoft Sentinel","model":"Sentinel","adapter_id":"sentinel","role":"central-telemetry","criticality":"critical"},"position":{"x":900,"y":70}},
+    {"id":"telemetry-collector","kind":"siem","props":{"label":"Security Telemetry Collector","role":"telemetry-collector","criticality":"high"},"position":{"x":900,"y":210}},
+    {"id":"falcon-edr","kind":"edr","props":{"label":"CrowdStrike Falcon EDR","vendor":"CrowdStrike","product":"CrowdStrike Falcon","model":"Falcon","adapter_id":"falcon","role":"endpoint-visibility","criticality":"high"},"position":{"x":1110,"y":70}},
+    {"id":"panos-dr-fw","kind":"firewall","props":{"label":"Palo Alto PA-560 DR Firewall","vendor":"Palo Alto Networks","product":"Palo Alto NGFW","model":"PA-560","adapter_id":"panos","ha_mode":"active_passive","role":"dr-firewall","zone":"dr-edge"},"position":{"x":470,"y":430}},
+    {"id":"foundry-context","kind":"ontology_platform","props":{"label":"Palantir Foundry Context Plane","vendor":"Palantir","product":"Palantir Foundry","model":"Foundry Ontology","adapter_id":"palantir","role":"context-data-plane"},"position":{"x":1110,"y":210}},
+    {"id":"fabric-lakehouse","kind":"data_lake","props":{"label":"Microsoft Fabric Telemetry Lakehouse","vendor":"Microsoft","product":"Microsoft Fabric","model":"Fabric Lakehouse","adapter_id":"microsoft-fabric","role":"telemetry-data-plane"},"position":{"x":1110,"y":350}},
+    {"id":"alletra-primary","kind":"storage_array","props":{"label":"HPE Alletra Storage MP B10000","vendor":"HPE","product":"HPE Alletra Storage MP","model":"B10000","storage_protocol":"NVMe/TCP, FC","replication_role":"primary","criticality":"critical"},"position":{"x":690,"y":320}},
+    {"id":"alletra-dr","kind":"storage_array","props":{"label":"HPE Alletra 5000 DR Replica","vendor":"HPE","product":"HPE Alletra","model":"5000","storage_protocol":"FC, iSCSI","replication_role":"asynchronous_replica","criticality":"high"},"position":{"x":690,"y":460}},
+    {"id":"cold-archive","kind":"site","props":{"label":"Cold Recovery Site","site_tier":"dr_cold","replication_role":"backup_replica","criticality":"medium"},"position":{"x":900,"y":460}}
+  ],
+  "edges": [
+    {"from":"internet-edge","to":"cisco-fw-a","kind":"routes_to"},
+    {"from":"internet-edge","to":"cisco-fw-b","kind":"routes_to"},
+    {"from":"primary-site","to":"cisco-fw-a","kind":"network_reachability"},
+    {"from":"primary-site","to":"cisco-fw-b","kind":"network_reachability"},
+    {"from":"cisco-fw-a","to":"security-fabric","kind":"observes"},
+    {"from":"cisco-fw-b","to":"security-fabric","kind":"observes"},
+    {"from":"security-fabric","to":"soc-siem","kind":"observes"},
+    {"from":"telemetry-collector","to":"soc-siem","kind":"observes"},
+    {"from":"soc-siem","to":"falcon-edr","kind":"observes"},
+    {"from":"soc-siem","to":"foundry-context","kind":"observes"},
+    {"from":"telemetry-collector","to":"fabric-lakehouse","kind":"observes"},
+    {"from":"warm-dr-site","to":"panos-dr-fw","kind":"network_reachability"},
+    {"from":"primary-site","to":"alletra-primary","kind":"depends_on"},
+    {"from":"alletra-primary","to":"alletra-dr","kind":"depends_on"},
+    {"from":"alletra-dr","to":"warm-dr-site","kind":"depends_on"},
+    {"from":"warm-dr-site","to":"cold-archive","kind":"depends_on"}
+  ],
+  "metadata":{"purpose":"SOC control, high availability, storage replication, and recovery planning","authorization_required":true,"deployment_execution":false}
+}

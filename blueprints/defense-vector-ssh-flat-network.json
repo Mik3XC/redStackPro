@@ -1,0 +1,17 @@
+{
+  "version":1,"name":"Vector Lab · Flat SSH Administration","mode":"defense","provider":"gcp",
+  "nodes":[
+    {"id":"internet","kind":"internet_endpoint","props":{"label":"Modeled Internet","exposure":"internet"},"position":{"x":40,"y":180}},
+    {"id":"public-ssh","kind":"application","props":{"label":"Public Linux Administration Host","product":"Linux","service":"SSH","ports":[22],"exposure":"internet","zone":"edge","criticality":"high","notes":"Synthetic direct-admin path."},"position":{"x":260,"y":180}},
+    {"id":"flat-app","kind":"application","props":{"label":"Internal Application","product":"Linux Application","ports":[22,8080],"exposure":"internal","zone":"flat-network"},"position":{"x":490,"y":90}},
+    {"id":"flat-db","kind":"database","props":{"label":"Internal PostgreSQL","product":"PostgreSQL","service":"PostgreSQL","ports":[5432],"exposure":"internal","zone":"flat-network","criticality":"critical"},"position":{"x":490,"y":270}},
+    {"id":"finding","kind":"triage_finding","props":{"label":"SSH reaches shared flat segment","validation_status":"needs_validation","mitre_techniques":["T1021.004","T1046"],"notes":"Review bastion use, key policy, segmentation, and lateral-movement telemetry."},"position":{"x":720,"y":180}}
+  ],
+  "edges":[
+    {"from":"internet","to":"public-ssh","kind":"routes_to"},
+    {"from":"public-ssh","to":"flat-app","kind":"network_reachability"},
+    {"from":"public-ssh","to":"flat-db","kind":"network_reachability"},
+    {"from":"finding","to":"public-ssh","kind":"potential_path"}
+  ],
+  "metadata":{"purpose":"Synthetic SSH and flat-network segmentation review","intentionally_weak":true,"live_target":false}
+}

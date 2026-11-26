@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Enterprise AD Defense Range",
+  "mode": "defense",
+  "provider": "aws",
+  "nodes": [
+    {"id":"corp-network","kind":"network","props":{"label":"Isolated Corporate Network"},"position":{"x":60,"y":180}},
+    {"id":"root-dc","kind":"domain_controller","props":{"label":"ROOT-DC01","domain":"corp.example","forest":"corp.example"},"position":{"x":310,"y":70}},
+    {"id":"child-dc","kind":"domain_controller","props":{"label":"CHILD-DC01","domain":"research.corp.example","forest":"corp.example"},"position":{"x":310,"y":260}},
+    {"id":"file-server","kind":"member_server","props":{"label":"FILE-01","domain":"research.corp.example","role":"file-server"},"position":{"x":590,"y":260}},
+    {"id":"analyst-workstation","kind":"workstation","props":{"label":"ANALYST-01","domain":"corp.example"},"position":{"x":590,"y":70}}
+  ],
+  "edges": [
+    {"from":"corp-network","to":"root-dc","kind":"network_reachability"},
+    {"from":"corp-network","to":"child-dc","kind":"network_reachability"},
+    {"from":"root-dc","to":"child-dc","kind":"parent_child_trust"},
+    {"from":"root-dc","to":"analyst-workstation","kind":"domain_join"},
+    {"from":"child-dc","to":"file-server","kind":"domain_join"}
+  ],
+  "metadata":{"purpose":"Identity monitoring and trust validation","authorization_required":true,"deployment_execution":false}
+}

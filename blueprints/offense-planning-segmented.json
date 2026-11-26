@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Segmented Exercise Architecture Plan",
+  "mode": "offense",
+  "provider": "gcp",
+  "nodes": [
+    {"id":"exercise-network","kind":"network","props":{"label":"Isolated Exercise Network"},"position":{"x":45,"y":190}},
+    {"id":"operator-team","kind":"operator","props":{"label":"Authorized Exercise Team"},"position":{"x":260,"y":45}},
+    {"id":"access-jumpbox","kind":"jumpbox","props":{"label":"Controlled Access","access_mode":"wireguard","operators":["red-lead","auditor"]},"position":{"x":260,"y":180}},
+    {"id":"edge-plan","kind":"redirector","props":{"label":"Edge Planning Placeholder","domain":"exercise.invalid"},"position":{"x":520,"y":80}},
+    {"id":"coordination-plan","kind":"teamserver","props":{"label":"Coordination Placeholder"},"position":{"x":520,"y":250}},
+    {"id":"evidence-collector","kind":"collector","props":{"label":"Evidence Collector","role":"audit-only"},"position":{"x":780,"y":170}}
+  ],
+  "edges": [
+    {"from":"exercise-network","to":"access-jumpbox","kind":"network_reachability"},
+    {"from":"operator-team","to":"access-jumpbox","kind":"manages"},
+    {"from":"access-jumpbox","to":"coordination-plan","kind":"manages"},
+    {"from":"coordination-plan","to":"edge-plan","kind":"manages"},
+    {"from":"evidence-collector","to":"coordination-plan","kind":"observes"}
+  ],
+  "metadata":{"purpose":"Architecture review with non-operational sensitive placeholders","authorization_required":true,"deployment_execution":false}
+}

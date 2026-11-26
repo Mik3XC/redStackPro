@@ -1,0 +1,15 @@
+[package]
+name = "redstack-compiler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+redstack-capability = { path = "../redstack-capability" }
+redstack-emit = { path = "../redstack-emit" }
+redstack-ir = { path = "../redstack-ir" }
+redstack-provider = { path = "../redstack-provider" }
+redstack-validator = { path = "../redstack-validator" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Hybrid Identity and Kubernetes Defense Lab",
+  "mode": "defense",
+  "provider": "azure",
+  "nodes": [
+    {"id":"hybrid-network","kind":"network","props":{"label":"Hybrid Lab Network"},"position":{"x":45,"y":180}},
+    {"id":"identity-dc","kind":"domain_controller","props":{"label":"ID-DC01","domain":"hybrid.example","forest":"hybrid.example"},"position":{"x":285,"y":65}},
+    {"id":"admin-workstation","kind":"workstation","props":{"label":"ADMIN-01","domain":"hybrid.example"},"position":{"x":530,"y":45}},
+    {"id":"hybrid-cluster","kind":"kubernetes_cluster","props":{"label":"Hybrid AKS Lab"},"position":{"x":285,"y":290}},
+    {"id":"identity-services","kind":"kubernetes_namespace","props":{"label":"Identity Services"},"position":{"x":530,"y":270}},
+    {"id":"auth-demo","kind":"kubernetes_workload","props":{"label":"Authentication Demo","role":"identity-test-service"},"position":{"x":770,"y":270}}
+  ],
+  "edges": [
+    {"from":"hybrid-network","to":"identity-dc","kind":"network_reachability"},
+    {"from":"hybrid-network","to":"hybrid-cluster","kind":"network_reachability"},
+    {"from":"identity-dc","to":"admin-workstation","kind":"domain_join"},
+    {"from":"hybrid-cluster","to":"identity-services","kind":"contains"},
+    {"from":"identity-services","to":"auth-demo","kind":"contains"}
+  ],
+  "metadata":{"purpose":"Hybrid identity logging and access-policy validation","authorization_required":true,"deployment_execution":false}
+}

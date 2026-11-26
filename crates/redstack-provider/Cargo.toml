@@ -1,0 +1,10 @@
+[package]
+name = "redstack-provider"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+redstack-ir = { path = "../redstack-ir" }
+serde.workspace = true
+
